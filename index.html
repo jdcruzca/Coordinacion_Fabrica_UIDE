@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Coordinación · Fábrica UIDE</title>
+<meta name="description" content="Accesos de coordinación de la Fábrica de Producción UIDE Maestrías.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🧭</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --bg:#FAF8F6; --surface:#FFFFFF; --surface-2:#F4F0EE; --ink:#2A2225; --muted:#665B5F; --line:#E5DEDB;
+  --accent:#7A1E34; --fill:#7A1E34; --on-fill:#FFFFFF; --soft:#F4E8EB;
+  --video:#1E5C6E; --video-soft:#E4EFF2; --beige:#E9DFCC; --on-beige:#3B3226;
+  --warn:#8A5200; --warn-soft:#FBF0DF; --focus:#1E5C6E;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#1B1719; --surface:#241F21; --surface-2:#2D272A; --ink:#F1EBE6; --muted:#B7ADA9; --line:#3B3337;
+    --accent:#E6A7B5; --fill:#8C2A42; --on-fill:#FFFFFF; --soft:#3A2329;
+    --video:#88C9D8; --video-soft:#1D3137; --beige:#4A4236; --on-beige:#F1EBE6;
+    --warn:#EDBB6E; --warn-soft:#3A2F1F; --focus:#88C9D8;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#1B1719; --surface:#241F21; --surface-2:#2D272A; --ink:#F1EBE6; --muted:#B7ADA9; --line:#3B3337;
+  --accent:#E6A7B5; --fill:#8C2A42; --on-fill:#FFFFFF; --soft:#3A2329;
+  --video:#88C9D8; --video-soft:#1D3137; --beige:#4A4236; --on-beige:#F1EBE6;
+  --warn:#EDBB6E; --warn-soft:#3A2F1F; --focus:#88C9D8;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Atkinson Hyperlegible",system-ui,sans-serif}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px;border-radius:6px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 16px}
+header{border-bottom:1px solid var(--line);background:var(--surface)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:18px;padding-bottom:18px}
+.brand b{display:block;font:700 20px/1.2 "Bricolage Grotesque",sans-serif}
+.brand small{color:var(--muted);font-size:14px}
+.theme{background:var(--surface-2);border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:7px 14px;font:inherit;font-size:14px;cursor:pointer;white-space:nowrap}
+h1{font:700 clamp(30px,5vw,44px)/1.1 "Bricolage Grotesque",sans-serif;margin:44px 0 10px;letter-spacing:-.01em}
+.lead{color:var(--muted);max-width:44rem;margin:0 0 32px}
+h2{font:700 22px/1.25 "Bricolage Grotesque",sans-serif;margin:40px 0 14px}
+.portales{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.portal{display:flex;flex-direction:column;gap:6px;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-top:5px solid var(--c);border-radius:14px;padding:20px 22px;transition:transform .15s,box-shadow .15s}
+.portal:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(0,0,0,.08)}
+.portal .ico{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--cs);color:var(--c);margin-bottom:6px}
+.portal b{font:700 20px/1.25 "Bricolage Grotesque",sans-serif}
+.portal span{color:var(--muted);font-size:15.5px}
+.portal em{font-style:normal;color:var(--c);font-weight:700;font-size:15px;margin-top:auto;padding-top:10px}
+.p-proceso{--c:var(--accent);--cs:var(--soft)}
+.p-datos{--c:var(--video);--cs:var(--video-soft)}
+.p-dash{--c:var(--warn);--cs:var(--warn-soft)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
+.item{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.item:hover{border-color:var(--accent)}
+.item .e{font-size:24px;line-height:1}
+.item b{display:block;font-size:16.5px}
+.item small{display:block;color:var(--muted);font-size:14.5px;margin-top:2px}
+.item.priv{border-left:4px solid var(--accent)}
+.note{background:var(--warn-soft);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:0 10px 10px 0;padding:12px 16px;font-size:15px;margin:14px 0 0;color:var(--ink)}
+footer{color:var(--muted);font-size:14px;border-top:1px solid var(--line);margin-top:56px;padding:20px 0 32px}
+@media (max-width:520px){h1{margin-top:28px}.top{padding-top:14px;padding-bottom:14px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap top">
+    <div class="brand"><b>Coordinación</b><small>Fábrica de Producción · UIDE Maestrías</small></div>
+    <button class="theme" id="theme" type="button" aria-label="Cambiar tema claro u oscuro">Tema</button>
+  </div>
+</header>
+
+<main class="wrap">
+  <h1>Coordinación de la Fábrica</h1>
+  <p class="lead">Accesos de coordinación y del equipo en un solo lugar: los portales de proceso y de datos, el dashboard y los documentos internos.</p>
+
+  <h2>Portales</h2>
+  <div class="portales">
+    <a class="portal p-proceso" href="https://jdcruzca.github.io/Proceso_Fabrica_UIDE/" target="_blank" rel="noopener">
+      <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 6h16M4 12h10M4 18h7"/><circle cx="19" cy="17" r="3"/></svg></div>
+      <b>Proceso</b>
+      <span>Cómo se produce una asignatura paso a paso: diseño, video, cierre, recursos y tips.</span>
+      <em>Abrir el portal de proceso →</em>
+    </a>
+    <a class="portal p-datos" href="https://jdcruzca.github.io/Informe_Mensual_UIDE/" target="_blank" rel="noopener">
+      <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <b>Datos</b>
+      <span>Informe mensual de producción: cumplimiento, materias cerradas y tendencias.</span>
+      <em>Abrir el informe de datos →</em>
+    </a>
+    <a class="portal p-dash" href="https://drodriguez-cmd.github.io/Seguimiento_Produccion_UIDE/" target="_blank" rel="noopener">
+      <div class="ico" aria-hidden="true"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg></div>
+      <b>Dashboard de producción</b>
+      <span>Asignaturas, timers, cola y cierres en tiempo real.</span>
+      <em>Abrir el dashboard →</em>
+    </a>
+  </div>
+
+  <h2>Coordinación del equipo</h2>
+  <div class="grid">
+    <a class="item priv" href="https://drive.google.com/drive/folders/1tI3DER1ythVkOQLTu5tVfs7_etvuFBw1" target="_blank" rel="noopener">
+      <span class="e" aria-hidden="true">🔐</span><span><b>Credenciales</b><small>Accesos de las herramientas del equipo. Pide acceso si no lo tienes.</small></span>
+    </a>
+    <a class="item" href="https://drive.google.com/file/d/1DEPyXFahRl1O5_YTe1S47cuX5aFjsB0N/view" target="_blank" rel="noopener">
+      <span class="e" aria-hidden="true">🌴</span><span><b>Solicitud de vacaciones</b><small>Formato para pedirlas. Avisa también a coordinación.</small></span>
+    </a>
+    <a class="item" href="https://drive.google.com/drive/folders/1KQxYNs6dh2RenBgxsGdNn1sQzXu1c37e" target="_blank" rel="noopener">
+      <span class="e" aria-hidden="true">🎂</span><span><b>Cumpleaños</b><small>Calendario de cumpleaños del equipo.</small></span>
+    </a>
+    <a class="item" href="https://drive.google.com/drive/folders/1by_gi34vIVAV8UJFOSSLDwXBxfLENEjR" target="_blank" rel="noopener">
+      <span class="e" aria-hidden="true">🎁</span><span><b>Integraciones</b><small>Actividades del equipo, como el Amigo Secreto 2026.</small></span>
+    </a>
+    <a class="item" href="https://docs.google.com/spreadsheets/d/1MsQ9DQjDwLQyDaoxEEOdDeMWa9ZMUV5O/edit?gid=1053910123#gid=1053910123" target="_blank" rel="noopener">
+      <span class="e" aria-hidden="true">⚠️</span><span><b>Registrar una incidencia</b><small>Errores en los documentos fuente o en el proceso.</small></span>
+    </a>
+    <a class="item" href="https://drive.google.com/drive/folders/1boonqw0B1I4y_QAD05EZ6q7cuYh3nM_j" target="_blank" rel="noopener">
+      <span class="e" aria-hidden="true">📁</span><span><b>Drive de la Fábrica</b><small>Instructivos, plantillas y carpetas del equipo.</small></span>
+    </a>
+  </div>
+  <p class="note">Esta página es pública: aquí no se escriben usuarios ni contraseñas. Las credenciales están en Drive y solo las abre el equipo con su cuenta.</p>
+</main>
+
+<footer><div class="wrap">Coordinación · Fábrica de Producción UIDE Maestrías · Actualizado el 4 de diciembre de 2026</div></footer>
+
+<script>
+(function(){
+  const root=document.documentElement, btn=document.getElementById('theme');
+  let saved=null; try{ saved=localStorage.getItem('tema'); }catch(e){}
+  if(saved) root.setAttribute('data-theme',saved);
+  const actual=()=>root.getAttribute('data-theme')||(matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light');
+  const pintar=()=>{ btn.textContent = actual()==='dark' ? '☀️ Claro' : '🌙 Oscuro'; };
+  pintar();
+  btn.addEventListener('click',()=>{ const n=actual()==='dark'?'light':'dark'; root.setAttribute('data-theme',n); try{ localStorage.setItem('tema',n); }catch(e){} pintar(); });
+})();
+</script>
+</body>
+</html>
